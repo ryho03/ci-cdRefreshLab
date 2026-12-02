@@ -1,0 +1,23 @@
+---
+- name: Install and configure Docker
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Install docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker is running and starts on boot
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Let the ubuntu user run Docker
+      ansible.builtin.user:
+        name: ubuntu
+        groups: docker
+        append: true
